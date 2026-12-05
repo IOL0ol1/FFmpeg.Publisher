@@ -56,13 +56,12 @@ jobs:
 
       - name: NuGet push
         shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login-gpl.outputs.NUGET_API_KEY }}
         run: |
-            $packages = @(Get-ChildItem "FFmpeg/ffmpeg-master-latest-win64-gpl-shared/*.nupkg")
-            if ($packages.Count -eq 0) { throw "No .nupkg found in FFmpeg/ffmpeg-master-latest-win64-gpl-shared/" }
-            foreach ($package in $packages) {
-                nuget push $package.FullName -Source https://api.nuget.org/v3/index.json -ApiKey "${{ steps.nuget-login-gpl.outputs.NUGET_API_KEY }}"
-                if ($LASTEXITCODE -ne 0) { throw "nuget push failed with exit code $LASTEXITCODE" }
-            }
+            pwsh -NoProfile -ExecutionPolicy Bypass -File ./Build/Push-NuGetPackages.ps1 `
+              -Path "FFmpeg/ffmpeg-master-latest-win64-gpl-shared" `
+              -ApiKey $env:NUGET_API_KEY
           
       - name: Upload a Build Artifact
         uses: actions/upload-artifact@v4
@@ -87,13 +86,12 @@ jobs:
 
       - name: NuGet push
         shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login-lgpl.outputs.NUGET_API_KEY }}
         run: |
-            $packages = @(Get-ChildItem "FFmpeg/ffmpeg-master-latest-win64-lgpl-shared/*.nupkg")
-            if ($packages.Count -eq 0) { throw "No .nupkg found in FFmpeg/ffmpeg-master-latest-win64-lgpl-shared/" }
-            foreach ($package in $packages) {
-                nuget push $package.FullName -Source https://api.nuget.org/v3/index.json -ApiKey "${{ steps.nuget-login-lgpl.outputs.NUGET_API_KEY }}"
-                if ($LASTEXITCODE -ne 0) { throw "nuget push failed with exit code $LASTEXITCODE" }
-            }
+            pwsh -NoProfile -ExecutionPolicy Bypass -File ./Build/Push-NuGetPackages.ps1 `
+              -Path "FFmpeg/ffmpeg-master-latest-win64-lgpl-shared" `
+              -ApiKey $env:NUGET_API_KEY
           
       - name: Upload a Build Artifact
         uses: actions/upload-artifact@v4

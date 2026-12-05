@@ -1,4 +1,6 @@
 ﻿$ErrorActionPreference = "Stop"
+# The progress bar makes Invoke-WebRequest extremely slow for large downloads.
+$ProgressPreference = "SilentlyContinue"
 
  cd ../FFmpeg
 # Env
