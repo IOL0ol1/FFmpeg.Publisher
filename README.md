@@ -18,4 +18,4 @@ https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases
 Maybe you need https://github.com/IOL0ol1/ffmpeg-auto-builder
 
 --------------
-Last updated: 2026-12-12 00:27:38
+Last updated: 2026-12-13 00:30:15
